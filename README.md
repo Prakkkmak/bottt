@@ -4,7 +4,7 @@ Le site du groupe brestois de Blood on the Clocktower (BOTTT) : les organisateur
 
 ## Démarrer en local
 
-Prérequis : Docker Desktop lancé, Node.js 22 ou plus et pnpm. Sous Windows, `DEMARRER.ps1` prépare et lance tout ; Ctrl+C arrête le site, la base est conservée. Sinon, depuis ce dossier :
+Prérequis : Docker Desktop lancé, Node.js 22 ou plus et pnpm. Sous Windows, `DEMARRER.ps1` prépare et lance tout, worker compris ; Ctrl+C arrête le site et le worker, et les conteneurs restent lancés. Sinon, depuis ce dossier :
 
 ```sh
 pnpm install
@@ -15,7 +15,7 @@ pnpm local:seed
 pnpm dev
 ```
 
-Dans un second terminal, `pnpm local:worker` envoie chaque minute les rappels et les e-mails en attente. `pnpm local:stop` arrête les conteneurs sans effacer les données, gardées dans le volume Docker `le-cercle-local_cercle-db`. `pnpm local:setup` ne remplace jamais un `.env.local` qui pointe vers un projet Supabase distant.
+Dans un second terminal, `pnpm local:worker` traite la file chaque minute : nouvelles dates des séries, rappels et e-mails en attente. Sans lui, les inscriptions fonctionnent mais ces envois attendent. `pnpm local:stop` arrête les conteneurs sans effacer les données, gardées dans le volume Docker `le-cercle-local_cercle-db`. `pnpm local:setup` ne remplace jamais un `.env.local` qui pointe vers un projet Supabase distant.
 
 | Service | Adresse |
 | --- | --- |
@@ -25,7 +25,7 @@ Dans un second terminal, `pnpm local:worker` envoie chaque minute les rappels et
 | API Supabase | http://127.0.0.1:54321 |
 | PostgreSQL | 127.0.0.1:55432 |
 
-Pour se connecter, saisir `camille@cercle.test` (organisateur d’exemple) ou une nouvelle adresse comme `nouveau@cercle.test`, puis lire le code dans la boîte mail locale. Les lieux, parties et joueurs d’exemple sont fictifs ; n’utilisez que des comptes fictifs. Tout n’écoute que sur 127.0.0.1, et Mailpit comme Studio sont sans authentification : ne publiez pas cette pile sur Internet.
+Pour vous connecter, saisissez `camille@cercle.test` (organisateur d’exemple) ou une nouvelle adresse comme `nouveau@cercle.test`, puis lisez le code dans la boîte mail locale. Les lieux, parties et joueurs d’exemple sont fictifs ; n’utilisez que des comptes fictifs. Tout n’écoute que sur 127.0.0.1, et Mailpit comme Studio sont sans authentification : ne publiez pas cette pile sur Internet.
 
 ## Fonctionnalités
 
@@ -33,7 +33,7 @@ Pour se connecter, saisir `camille@cercle.test` (organisateur d’exemple) ou un
 - Parties publiques ou réservées aux membres, ponctuelles ou récurrentes, avec un script facultatif et un lieu habituel ou ponctuel dont l’adresse reste privée.
 - Inscription en choisissant sa place, invités sans compte, inscription à chaque date d’une série, liste d’attente qui place automatiquement la personne suivante.
 - Rangs voyageur·se, membre et organisateur·rice, parrainage par lien à usage unique.
-- E-mails de confirmation, de liste d’attente, de rappel et de changement, messages des organisateurs aux inscrits et annonces au cercle ; chacun choisit ce qu’il reçoit dans son profil.
+- E-mails de confirmation, de liste d’attente, de rappel et de changement, messages des organisateurs aux inscrits et annonces au cercle ; chacun choisit dans son profil les e-mails facultatifs qu’il reçoit.
 - Pages « Apprendre » : règles, scripts du cercle et fiches de tous les rôles, en français ou en anglais.
 - Ajout à l’agenda, liens de carte, groupes Facebook, Signal et Discord, pages légales et référencement.
 
@@ -41,7 +41,7 @@ Les règles en détail (places, liste d’attente, notifications, limites d’en
 
 ## Protection des données
 
-Les droits sont vérifiés côté serveur et dans PostgreSQL (RLS), et les fonctions identifient toujours l’appelant par sa session. L’adresse d’une partie n’est lisible que par les organisateurs et les inscrits confirmés ; les e-mails des joueurs ne sont jamais montrés aux autres. Chaque page envoie une politique de sécurité du contenu (CSP) avec un nonce, posée par `proxy.ts`.
+Les droits sont vérifiés côté serveur et dans PostgreSQL (RLS), et les fonctions identifient toujours l’appelant par sa session. L’adresse précise d’une partie n’est lisible que par les organisateurs, les inscrits confirmés et les personnes dont un·e invité·e est confirmé·e (à partir de 48 h avant la partie pour les voyageur·ses) ; les e-mails des joueurs ne sont jamais montrés aux autres. Chaque page envoie une politique de sécurité du contenu (CSP) avec un nonce, posée par `proxy.ts`.
 
 Seule une session ouverte avec un code reçu par e-mail donne accès à un compte. Cette protection suppose que, dans Supabase Auth, « Confirm email » et « Secure email change » restent activés, et que la liaison manuelle d’identités, les passkeys, le fournisseur téléphone et les hooks de jeton d’accès restent désactivés. Le détail est dans [docs/fonctionnement.md](docs/fonctionnement.md#protection-des-données).
 
@@ -54,9 +54,11 @@ pnpm build
 node node_modules/tsx/dist/cli.mjs --env-file=.env.local tests/local-integration.ts   # pile locale lancée
 ```
 
+Ce que couvrent les tests : [docs/fonctionnement.md](docs/fonctionnement.md#tests).
+
 ## Mise en ligne
 
-Le site se déploie sur Vercel. Le workflow `.github/workflows/supabase-production.yml` applique à Supabase les nouvelles migrations de `supabase/migrations/` à chaque push sur `main`. La première installation (variables, Auth, Turnstile, Resend, premier organisateur, secrets du workflow, référencement) est décrite pas à pas dans [docs/mise-en-ligne.md](docs/mise-en-ligne.md).
+Le site se déploie sur Vercel. Le workflow `.github/workflows/supabase-production.yml` applique à Supabase les nouvelles migrations à chaque push sur `main` qui modifie `supabase/migrations/`, une fois ses secrets configurés. La première installation (variables, Auth, Turnstile, Resend, premier organisateur, secrets du workflow, référencement) est décrite pas à pas dans [docs/mise-en-ligne.md](docs/mise-en-ligne.md).
 
 ## Contribuer, sécurité et licence
 

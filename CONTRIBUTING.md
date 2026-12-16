@@ -6,7 +6,7 @@ Merci de vouloir améliorer BOTTT. Le site sert un vrai groupe de joueurs à Bre
 
 - Pour un changement plus important qu’une simple correction, ouvrez d’abord une issue pour en discuter.
 - Une faille de sécurité ne se signale pas dans une issue : suivez [SECURITY.md](SECURITY.md).
-- Le site, ses textes et ses messages d’erreur sont en français, avec le tutoiement et l’écriture inclusive déjà utilisés (« inscrit·e »).
+- Le site, ses textes et ses messages d’erreur sont en français, avec le tutoiement et l’écriture inclusive déjà utilisés (« inscrit·e »). La documentation du dépôt, elle, vouvoie le lecteur.
 
 ## Travailler en local
 
