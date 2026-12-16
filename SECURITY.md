@@ -1,13 +1,13 @@
 # Signaler une faille de sécurité
 
-BOTTT gère les comptes, les inscriptions et les adresses privées de vrais joueurs. Si tu trouves une faille, merci de la signaler en privé plutôt que dans une issue publique.
+BOTTT gère les comptes, les inscriptions et les adresses privées de vrais joueurs. Si vous trouvez une faille, merci de la signaler en privé plutôt que dans une issue publique.
 
 ## Comment la signaler
 
 - De préférence par l’onglet **Security → Report a vulnerability** de ce dépôt GitHub, qui ouvre un échange privé.
 - Ou par e-mail à [bonjour@bottt.fr](mailto:bonjour@bottt.fr), avec « Sécurité » dans l’objet.
 
-Décris ce que tu as trouvé, comment le reproduire (de préférence sur la pile locale décrite dans le README) et ce qu’une personne malveillante pourrait en faire.
+Décrivez ce que vous avez trouvé, comment le reproduire (de préférence sur la pile locale décrite dans le README) et ce qu’une personne malveillante pourrait en faire.
 
 ## Ce qui est concerné
 
@@ -19,6 +19,6 @@ Les failles des services utilisés (Supabase, Vercel, Resend, Cloudflare Turnsti
 
 ## En retour
 
-BOTTT est un projet bénévole : une première réponse arrive dès que possible, en général sous quelques jours. La correction est préparée en privé et publiée au moment de son déploiement. Tu es tenu·e au courant et, si tu le souhaites, remercié·e quand elle est publiée.
+BOTTT est un projet bénévole : une première réponse arrive dès que possible, en général sous quelques jours. La correction est préparée en privé et publiée au moment de son déploiement. Vous êtes tenu·e au courant et, si vous le souhaitez, remercié·e quand elle est publiée.
 
-Merci de ne pas tester sur le site en ligne avec les comptes ou les données d’autres personnes. Ne t’inscris pas aux vraies parties pour tester la liste d’attente ou les rangs, car tu prendrais la place de vrais joueurs, et ne déclenche pas d’envoi d’e-mails. Merci enfin de ne pas publier la faille avant sa correction.
+Merci de ne pas tester sur le site en ligne avec les comptes ou les données d’autres personnes. Ne vous inscrivez pas aux vraies parties pour tester la liste d’attente ou les rangs, car vous prendriez la place de vrais joueurs, et ne déclenchez pas d’envoi d’e-mails. Merci enfin de ne pas publier la faille avant sa correction.
